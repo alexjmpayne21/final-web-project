@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Catch the GT-R</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background-color: #000;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+}
+
+h1 {
+    margin-top: 20px;
+    font-size: 48px;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.top-bar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.game-area {
+    position: relative;
+    width: 100vw;
+    height: 70vh;
+    background: #111;
+    border-top: 2px solid #555;
+    border-bottom: 2px solid #555;
+    overflow: hidden;
+}
+
+#car {
+    position: absolute;
+    width: 200px;
+    display: none;
+    cursor: pointer;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.5);
+}
+
+.controls {
+    margin-top: 25px;
+}
+
+/* 🔥 BETTER BUTTON STYLE */
+.btn {
+    display: inline-block;
+    background: linear-gradient(145deg, #5a6470, #3f464f);
+    color: white;
+    border: none;
+    padding: 16px 28px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    margin: 0 10px;
+    text-decoration: none;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+    transition: all 0.2s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.6);
+    background: linear-gradient(145deg, #6b7682, #4a515a);
+}
+
+#message {
+    margin-top: 18px;
+    font-size: 22px;
+    font-weight: bold;
+    color: #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Catch the GT-R</h1>
+
+<div class="top-bar">
+    <div>Score: <span id="score">0</span></div>
+    <div>Time: <span id="time">20</span></div>
+</div>
+
+<div class="game-area" id="gameArea">
+    <img src="gtr.jpg" id="car">
+</div>
+
+<div class="controls">
+    <button class="btn" onclick="startGame()">Start Game</button>
+    <a href="scratch.html" class="btn">Back to My Work</a>
+</div>
+
+<div id="message">Click Start to play.</div>
+
+<script>
+const car = document.getElementById("car");
+const gameArea = document.getElementById("gameArea");
+const scoreDisplay = document.getElementById("score");
+const timeDisplay = document.getElementById("time");
+const message = document.getElementById("message");
+
+let score = 0;
+let timeLeft = 20;
+let gameRunning = false;
+let moveInterval;
+let timerInterval;
+
+function moveCar() {
+    const areaWidth = gameArea.clientWidth;
+    const areaHeight = gameArea.clientHeight;
+
+    const carWidth = 200;
+    const carHeight = 120;
+
+    const x = Math.random() * (areaWidth - carWidth);
+    const y = Math.random() * (areaHeight - carHeight);
+
+    car.style.left = x + "px";
+    car.style.top = y + "px";
+    car.style.display = "block";
+}
+
+function startGame() {
+    score = 0;
+    timeLeft = 20;
+    gameRunning = true;
+
+    scoreDisplay.textContent = score;
+    timeDisplay.textContent = timeLeft;
+    message.textContent = "Catch as many GT-Rs as you can.";
+
+    clearInterval(moveInterval);
+    clearInterval(timerInterval);
+
+    moveCar();
+
+    moveInterval = setInterval(moveCar, 850);
+
+    timerInterval = setInterval(() => {
+        timeLeft--;
+        timeDisplay.textContent = timeLeft;
+
+        if (timeLeft <= 0) endGame();
+    }, 1000);
+}
+
+function endGame() {
+    gameRunning = false;
+    clearInterval(moveInterval);
+    clearInterval(timerInterval);
+    car.style.display = "none";
+    message.textContent = "Time's up! Final score: " + score;
+}
+
+car.addEventListener("click", () => {
+    if (!gameRunning) return;
+    score++;
+    scoreDisplay.textContent = score;
+    moveCar();
+});
+</script>
+
+</body>
+</html>

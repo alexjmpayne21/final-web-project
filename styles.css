@@ -1,0 +1,435 @@
+body {
+    margin: 0;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background-color: #f3f3f3;
+    color: #2b2b2b;
+}
+
+.sidebar {
+    width: 220px;
+    height: 100vh;
+    background-color: rgba(20, 20, 20, 0.68);
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.profile {
+    width: 120px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    border: 5px solid rgba(255, 255, 255, 0.18);
+}
+
+.sidebar-links {
+    text-align: center;
+}
+
+.sidebar a {
+    display: block;
+    color: #f4f4f4;
+    text-decoration: none;
+    font-size: 22px;
+    margin: 18px 0;
+    font-weight: 500;
+    transition: 0.2s ease;
+}
+
+.sidebar a:hover {
+    color: #d6d6d6;
+    transform: scale(1.03);
+}
+
+.main {
+    margin-left: 220px;
+    padding: 65px 55px;
+    max-width: 1100px;
+}
+
+h1 {
+    font-size: 72px;
+    line-height: 1;
+    margin: 0 0 18px 0;
+    letter-spacing: 1px;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    font-weight: 700;
+    color: #2f353d;
+}
+
+span {
+    color: #6f7680;
+}
+
+.contact-line {
+    font-size: 18px;
+    margin-bottom: 40px;
+    color: #4b525b;
+    letter-spacing: 0.3px;
+}
+
+.email-link {
+    color: #4f5d73;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.email-link:hover {
+    color: #2f353d;
+}
+
+.bio-text {
+    max-width: 980px;
+    font-size: 20px;
+    line-height: 1.6;
+    color: #626a73;
+    margin-bottom: 34px;
+}
+
+.social-buttons {
+    margin-bottom: 45px;
+}
+
+.social-circle {
+     display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    background-color: #1877f2;
+    color: white !important;
+    text-decoration: none;
+    font-size: 42px !important;
+    font-weight: 700;
+    font-family: Arial, Helvetica, sans-serif;
+    margin-right: 14px;
+    line-height: 1;
+}
+
+.facebook-logo {
+    padding-top: 4px;
+}
+.social-circle:hover {
+    background-color: #3f464f;
+    transform: none;
+}
+.instagram-logo {
+    background: radial-gradient(circle at 30% 107%,
+        #fdf497 0%, #fdf497 5%,
+        #fd5949 45%,
+        #d6249f 60%,
+        #285AEB 90%);
+    position: relative;
+}
+
+/* Instagram camera outline */
+.instagram-logo .insta-inner {
+    width: 26px;
+    height: 26px;
+    border: 3px solid white;
+    border-radius: 6px;
+    position: relative;
+}
+
+/* Circle inside */
+.instagram-logo .insta-inner::after {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border: 3px solid white;
+    border-radius: 50%;
+    position: absolute;
+    top: 5px;
+    left: 5px;
+}
+
+/* Small dot */
+.instagram-logo .insta-inner::before {
+    content: "";
+    width: 4px;
+    height: 4px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 3px;
+    right: 3px;
+}
+h2 {
+     font-size: 38px;
+    margin-top: 1000px;
+    margin-bottom: 22px;
+    color: #2f353d;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.resume-box {
+    margin: 50px auto;
+    width: 60%;
+    background: #d8e5f2;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.scratch {
+    background-color: lightgray;
+}
+.about-image {
+    text-align: center;
+    margin-top: 40px;
+    margin-bottom: 20px;
+}
+
+.main-photo {
+    width: 300px;
+    border-radius: 12px;
+}
+.gtr-section {
+    text-align: center;
+    margin-top: 60px;
+}
+
+.gtr-logo {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.gtr-section h1 {
+    font-size: 42px;
+    color: #2f353d;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.scratch-page {
+    background-color: #ededed;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    margin: 0;
+    padding: 30px 0 50px 0;
+}
+
+.scratch-wrapper {
+    width: 85%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.scratch-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    margin-bottom: 35px;
+}
+
+.center-logo {
+    text-align: center;
+}
+
+.scratch-logo {
+    width: 180px;
+    display: block;
+    margin: 0 auto 15px auto;
+}
+
+.scratch-hero h1 {
+    font-size: 54px;
+    margin: 0;
+    color: #2f353d;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    letter-spacing: 1px;
+}
+
+.side-car {
+    width: 240px;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.25);
+}
+
+.left-car {
+    transform: scaleX(-1);
+}
+
+.info-box {
+    background-color: rgba(20, 20, 20, 0.68);
+    color: #f4f4f4;
+    border-radius: 18px;
+    padding: 32px 34px;
+    margin-bottom: 28px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.info-box h2 {
+    margin-top: 0;
+    margin-bottom: 18px;
+    color: #ffffff;
+    font-size: 34px;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    letter-spacing: 0.5px;
+}
+
+.info-box p {
+    font-size: 20px;
+    line-height: 1.7;
+    color: #e5e5e5;
+    margin-bottom: 16px;
+}
+
+.video-section {
+    text-align: center;
+    margin: 30px 0 25px 0;
+}
+
+.video-section h2 {
+    font-size: 30px;
+    margin: 0 0 18px 0;
+    color: #2f353d;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+}
+
+.video-wrapper {
+    width: 80%;
+    max-width: 900px;
+    aspect-ratio: 16 / 9;
+    margin: 0 auto;
+}
+
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0px 10px 25px rgba(0,0,0,0.2);
+}
+
+.scratch-links {
+    text-align: center;
+    margin-top: 25px;
+}
+
+.scratch-btn {
+    display: inline-block;
+    background-color: #555d68;
+    color: white;
+    text-decoration: none;
+    padding: 14px 24px;
+    border-radius: 10px;
+    margin: 0 10px;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.scratch-btn:hover {
+    background-color: #3f464f;
+}
+
+.resume-page {
+    background-color: #ededed;
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    margin: 0;
+    padding: 40px 0 80px 0;
+    color: #2b2b2b;
+}
+
+.resume-wrapper {
+    width: 85%;
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+.resume-header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.resume-header h1 {
+    margin: 0 0 12px 0;
+    font-size: 58px;
+    color: #2f353d;
+    font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+    letter-spacing: 1px;
+}
+
+.resume-header p {
+    margin: 0;
+    font-size: 20px;
+    color: #5b646f;
+    font-weight: 600;
+}
+
+.resume-card {
+    background-color: rgba(20, 20, 20, 0.68);
+    color: #f4f4f4;
+    border-radius: 18px;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.resume-card h2 {
+    margin: 0 0 12px 0;
+    color: #e6e6e6;
+    font-size: 32px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-shadow: 0px 1px 2px rgba(0,0,0,0.4);
+}
+
+.resume-card hr {
+    border: none;
+    height: 2px;
+    background-color: rgba(255,255,255,0.22);
+    margin: 0 0 20px 0;
+}
+
+.resume-card p {
+    font-size: 20px;
+    line-height: 1.55;
+    color: #ebebeb;
+    margin: 0 0 10px 0;
+}
+
+.resume-card ul {
+    margin: 8px 0 18px 22px;
+    padding: 0;
+}
+
+.resume-card li {
+    font-size: 19px;
+    line-height: 1.6;
+    color: #e3e3e3;
+    margin-bottom: 8px;
+}
+
+.floating-home-btn {
+    position: fixed;
+    right: 28px;
+    bottom: 28px;
+    background-color: #555d68;
+    color: white;
+    text-decoration: none;
+    padding: 16px 22px;
+    border-radius: 14px;
+    font-size: 18px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+.floating-home-btn:hover {
+    background-color: #3f464f;
+}
+
+h2 {
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: 800;
+    color: #e6e6e6;
+    text-shadow: 0px 1px 2px rgba(0,0,0,0.4);
+}
